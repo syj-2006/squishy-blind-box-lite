@@ -151,51 +151,6 @@
     box-shadow:0 6px 16px rgba(244,83,124,.45),inset 0 2px 0 rgba(255,255,255,.55)}
   .famCard button:active{transform:scale(.96)}
 
-  /* ---------- goal line ---------- */
-  #goalLine{flex:0 0 auto;text-align:center;font-size:13.5px;color:#c08a9a;
-    letter-spacing:.06em;margin:-3px 0 -3px}
-  #goalLine b{color:#f4537c;font-family:"Baloo 2",sans-serif;font-size:15px}
-  #goalLine.done{color:#e08a3c}
-
-  /* ---------- blush easter egg ---------- */
-  #blush{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
-    background:radial-gradient(55% 42% at 32% 58%,rgba(255,110,150,.5),rgba(255,110,150,0) 70%),
-               radial-gradient(55% 42% at 68% 58%,rgba(255,110,150,.5),rgba(255,110,150,0) 70%),
-               radial-gradient(90% 70% at 50% 50%,rgba(255,140,170,0) 55%,rgba(255,110,150,.38) 100%)}
-  #blush.on{opacity:1}
-  .sweat{position:absolute;width:11px;height:15px;pointer-events:none;z-index:6;
-    border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
-    background:linear-gradient(180deg,#bfe6ff,#5db9ec);
-    box-shadow:inset -2px -2px 3px rgba(255,255,255,.7),0 2px 5px rgba(90,160,220,.45)}
-  #plea{position:absolute;left:50%;top:58px;transform:translateX(-50%) scale(.6);z-index:7;
-    padding:8px 18px;border-radius:999px;background:#fff;pointer-events:none;white-space:nowrap;
-    font-size:17px;color:#e0446e;box-shadow:0 5px 16px rgba(200,80,120,.35);
-    opacity:0;transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.8,.4,1)}
-  #plea.on{opacity:1;transform:translateX(-50%) scale(1)}
-  #plea::after{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
-    border:7px solid transparent;border-top-color:#fff;border-bottom:none}
-
-  /* ---------- share card ---------- */
-  #shareOverlay{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;
-    background:rgba(122,52,78,.5);backdrop-filter:blur(3px)}
-  #shareOverlay.on{display:grid}
-  .shareCard{background:#fff7fa;border-radius:26px;padding:16px;max-width:330px;width:100%;
-    text-align:center;box-shadow:0 24px 50px rgba(120,40,75,.45);
-    animation:pop .5s cubic-bezier(.2,1.6,.4,1);max-height:calc(100dvh - 40px);overflow-y:auto}
-  .shareCard h2{margin:2px 0 10px;font-size:21px;font-weight:400;color:#8a4a5e}
-  .shareCard img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block;
-    box-shadow:0 8px 22px rgba(190,110,140,.35);-webkit-touch-callout:default}
-  .shareCard p{margin:10px 0 12px;font-size:13.5px;color:#b07a8a}
-  .shareBtns{display:flex;gap:10px;justify-content:center}
-  .shareBtns button{border:none;cursor:pointer;border-radius:999px;font-family:inherit;
-    font-size:16.5px;letter-spacing:.06em;padding:11px 22px;min-height:48px}
-  .shareBtns button:active{transform:scale(.96)}
-  #shareDownload{color:#fff;background:linear-gradient(180deg,#ff9eb8,#f4537c);
-    box-shadow:0 6px 16px rgba(244,83,124,.45),inset 0 2px 0 rgba(255,255,255,.55)}
-  #shareClose{color:#c05a7a;background:#ffe3ec}
-  .famBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .famCard button.famShare{color:#c05a7a;background:#ffe3ec;box-shadow:none}
-
   @media (prefers-reduced-motion:reduce){
     #frame.shake,#veil .q,#rays.on{animation:none}
   }
@@ -219,8 +174,6 @@
       <div id="newBadge">✨ 新款解锁</div>
       <div id="namePill"><span class="rdot" id="rDot"></span><span id="rName">软软面包</span><span class="rar" id="rRar">普通</span></div>
       <div id="hint">👆 按住捏一捏，拖动揉一揉</div>
-      <div id="blush"></div>
-      <div id="plea" role="status"></div>
     </div>
   </div>
 
@@ -232,7 +185,6 @@
     <button id="openBtn" type="button">开一盒 🎁</button>
   </div>
 
-  <div id="goalLine">还差 <b>11</b> 款集齐全图鉴</div>
   <div id="grid" aria-label="图鉴"></div>
 </div>
 
@@ -241,22 +193,7 @@
     <img id="famCardImg" alt="捏捏全家福">
     <h2>🎉 12 款集齐啦！</h2>
     <p>捏捏全家福解锁，点右上角小圆图随时回看，还能上舞台捏哦</p>
-    <div class="famBtns">
-      <button id="famShare" type="button" class="famShare">📸 保存分享图</button>
-      <button id="famClose" type="button">继续捏</button>
-    </div>
-  </div>
-</div>
-
-<div id="shareOverlay" role="dialog" aria-label="分享图">
-  <div class="shareCard">
-    <h2 id="shareTitle">✨ 新款解锁！</h2>
-    <img id="shareImg" alt="捏捏乐分享图">
-    <p id="shareTip">长按图片保存到相册，晒给朋友看吧</p>
-    <div class="shareBtns">
-      <button id="shareDownload" type="button">⬇️ 下载分享图</button>
-      <button id="shareClose" type="button">继续捏</button>
-    </div>
+    <button id="famClose" type="button">继续捏</button>
   </div>
 </div>
 
@@ -326,8 +263,6 @@ var namePill=$('namePill'),rDot=$('rDot'),rName=$('rName'),rRar=$('rRar'),newBad
 var openBtn=$('openBtn'),limitedBtn=$('limited'),limImg=$('limImg'),limName=$('limName');
 var grid=$('grid'),progN=$('progN'),soundBtn=$('soundBtn'),famBtn=$('famBtn');
 var famOverlay=$('famOverlay'),famBtnImg=$('famBtnImg'),famCardImg=$('famCardImg');
-var blush=$('blush'),plea=$('plea'),goalLine=$('goalLine');
-var shareOverlay=$('shareOverlay'),shareImg=$('shareImg'),shareTitle=$('shareTitle'),shareTip=$('shareTip');
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var stageKey=save.stage, opening=false, celebrating=false;
 
@@ -363,12 +298,11 @@ function crinkle(intensity){
     src.start(t,Math.random()*0.5);src.stop(t+dur+0.02);
   }
 }
-function squishDown(mul){
+function squishDown(){
   if(!audioReady())return;
-  mul=mul||1;
   var t=AC.currentTime,osc=AC.createOscillator();osc.type='sine';
-  osc.frequency.setValueAtTime(175*mul,t);
-  osc.frequency.exponentialRampToValueAtTime(62*mul,t+0.28);
+  osc.frequency.setValueAtTime(175,t);
+  osc.frequency.exponentialRampToValueAtTime(62,t+0.28);
   var g=AC.createGain();
   g.gain.setValueAtTime(0,t);
   g.gain.linearRampToValueAtTime(0.20,t+0.03);
@@ -573,39 +507,6 @@ window.addEventListener('resize',resize);
 /* preload everything (small jpgs) so reveals never wait */
 Object.keys(INFO).forEach(function(k){loadImg(k,function(){});});
 
-/* ================= blush easter egg ================= */
-var pressTimes=[],blushUntil=0,blushTimer=null;
-var PLEAS=['轻一点啦～','要爆浆了！','捏捏投降 🏳️','脸都红了啦','再捏就扁了…'];
-function triggerBlush(){
-  blushUntil=performance.now()+2600;
-  blush.classList.add('on');
-  plea.textContent=PLEAS[Math.floor(Math.random()*PLEAS.length)];
-  plea.classList.add('on');
-  var r=frame.getBoundingClientRect(),n=reduced?5:15;
-  for(var i=0;i<n;i++){
-    (function(){
-      var el=document.createElement('div');
-      el.className='sweat';
-      var sx=r.width*(0.16+Math.random()*0.68),sy=r.height*(0.14+Math.random()*0.3);
-      el.style.left=sx+'px';el.style.top=sy+'px';
-      frame.appendChild(el);
-      var dx=(sx-r.width/2)*0.55+(Math.random()-0.5)*50;
-      var dy=60+Math.random()*r.height*0.32;
-      var anim=el.animate([
-        {transform:'translate(0,0) scale(.5)',opacity:0},
-        {transform:'translate('+(dx*0.4)+'px,'+(-26-Math.random()*30)+'px) scale(1.1)',opacity:1,offset:0.35},
-        {transform:'translate('+dx+'px,'+dy+'px) scale(.85)',opacity:0}
-      ],{duration:750+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'});
-      anim.onfinish=function(){el.remove();};
-    })();
-  }
-  buzz([18,50,18,50,28]);
-  clearTimeout(blushTimer);
-  blushTimer=setTimeout(function(){
-    blush.classList.remove('on');plea.classList.remove('on');
-  },2600);
-}
-
 /* ================= pointer squeeze ================= */
 function toUv(e){
   var r=frame.getBoundingClientRect();
@@ -628,11 +529,7 @@ frame.addEventListener('pointerdown',function(e){
   lastX=e.clientX;lastY=e.clientY;dragAcc=0;
   maxedThisPress=false;lastTick=performance.now();
   squeezed=true;hint.classList.add('gone');
-  var nowMs=performance.now();
-  pressTimes.push(nowMs);
-  pressTimes=pressTimes.filter(function(t){return nowMs-t<3000;});
-  if(pressTimes.length>=20){pressTimes=[];triggerBlush();}
-  crinkle(1);squishDown(nowMs<blushUntil?1.65:1);buzz(12);
+  crinkle(1);squishDown();buzz(12);
   e.preventDefault();
 });
 frame.addEventListener('pointermove',function(e){
@@ -721,9 +618,6 @@ function refreshGrid(justGot){
     if(justGot===key){el.classList.remove('justgot');void el.offsetWidth;el.classList.add('justgot');}
   });
   progN.textContent=save.owned.length;
-  var left=12-save.owned.length;
-  if(left<=0){goalLine.innerHTML='🎉 全图鉴达成！';goalLine.classList.add('done');}
-  else{goalLine.innerHTML='还差 <b>'+left+'</b> 款集齐全图鉴';goalLine.classList.remove('done');}
   famBtn.style.display=save.owned.length>=12?'block':'none';
   refreshGridCurrent();
 }
@@ -854,109 +748,8 @@ openBtn.addEventListener('click',function(){
     if(completedNow){
       celebrating=true;
       setTimeout(function(){showCelebration();},900);
-    }else if(isNew){
-      var shareKey=key,shareT=isLimited?'⭐ 今日限定到手！':'✨ 新款解锁！';
-      setTimeout(function(){showShare(shareKey,shareT);},850);
     }
   },wait);
-});
-
-/* ================= share card ================= */
-var GAME_URL='https://syj-2006.github.io/squishy-blind-box-lite/';
-var shareState={key:null,dataUrl:null};
-function rr(x,px,py,w,h,r){
-  x.beginPath();
-  x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);
-  x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();
-}
-function drawShareCard(key,img){
-  var info=INFO[key];
-  var c=document.createElement('canvas');c.width=900;c.height=1200;
-  var x=c.getContext('2d');
-  var bg=x.createLinearGradient(0,0,0,1200);
-  bg.addColorStop(0,'#ffe9f0');bg.addColorStop(0.55,'#ffd9e5');bg.addColorStop(1,'#ffc9da');
-  x.fillStyle=bg;x.fillRect(0,0,900,1200);
-  x.fillStyle='rgba(255,255,255,.35)';
-  [[120,150,70],[790,240,52],[150,1060,58],[770,1020,80],[450,90,34]].forEach(function(o){
-    x.beginPath();x.arc(o[0],o[1],o[2],0,Math.PI*2);x.fill();
-  });
-  x.fillStyle='rgba(255,255,255,.94)';
-  rr(x,50,50,800,1100,48);x.fill();
-  x.textAlign='center';
-  x.fillStyle='#8a4a5e';
-  x.font='54px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-  x.fillText('捏捏乐 · 极简版',450,138);
-  /* cover-crop the squishy photo into a rounded square */
-  var ix=110,iy=168,iw=680,ih=650;
-  x.save();rr(x,ix,iy,iw,ih,36);x.clip();
-  var sc=Math.max(iw/img.naturalWidth,ih/img.naturalHeight);
-  var dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
-  x.drawImage(img,ix+(iw-dw)/2,iy+(ih-dh)/2,dw,dh);
-  x.restore();
-  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=6;
-  rr(x,ix,iy,iw,ih,36);x.stroke();
-  /* rarity pill */
-  var rar=info.rar;
-  x.font='34px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-  var pw=x.measureText(rar).width+52;
-  x.fillStyle=RAR_COLOR[rar]||'#f4537c';
-  rr(x,450-pw/2,848,pw,54,27);x.fill();
-  x.fillStyle='#fff';
-  x.fillText(rar,450,887);
-  x.fillStyle='#7a4055';
-  x.font='62px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-  x.fillText(info.name,450,978);
-  var left=12-save.owned.length;
-  x.fillStyle='#b07a8a';
-  x.font='36px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-  x.fillText('图鉴 '+save.owned.length+'/12'+(left<=0?' · 全图鉴达成 🎉':' · 还差 '+left+' 款集齐'),450,1036);
-  x.fillStyle='#f4537c';
-  x.font='600 29px "Baloo 2",sans-serif';
-  x.fillText(GAME_URL,450,1102);
-  return c.toDataURL('image/png');
-}
-function showShare(key,title){
-  shareState={key:key,dataUrl:null};
-  shareTitle.textContent=title;
-  shareTip.textContent='长按图片保存到相册，晒给朋友看吧';
-  shareImg.src=imgSrc(key);
-  shareOverlay.classList.add('on');
-  loadImg(key,function(img){
-    var build=function(){
-      if(shareState.key!==key)return;
-      try{
-        shareState.dataUrl=drawShareCard(key,img);
-        shareImg.src=shareState.dataUrl;
-      }catch(e){/* keep plain photo; long-press still saves it */}
-    };
-    if(document.fonts&&document.fonts.ready){
-      var done=false;
-      var go=function(){if(!done){done=true;build();}};
-      document.fonts.ready.then(go);setTimeout(go,700);
-    }else build();
-  });
-}
-function closeShare(){shareOverlay.classList.remove('on');shareState={key:null,dataUrl:null};}
-$('shareClose').addEventListener('click',closeShare);
-shareOverlay.addEventListener('click',function(e){if(e.target===shareOverlay)closeShare();});
-$('shareDownload').addEventListener('click',function(){
-  if(!shareState.dataUrl){
-    shareTip.textContent='图片还在生成中，稍等一下或长按图片保存哦';
-    return;
-  }
-  try{
-    var a=document.createElement('a');
-    a.href=shareState.dataUrl;
-    a.download='nie-nie-le-'+shareState.key+'.png';
-    document.body.appendChild(a);a.click();a.remove();
-    shareTip.textContent='如果没下载成功，长按图片保存到相册哦';
-  }catch(e){
-    shareTip.textContent='下载没成功，长按图片保存到相册哦';
-  }
-});
-$('famShare').addEventListener('click',function(){
-  ensureAudio();crinkle(0.7);
-  showShare('family','🎉 12 款集齐啦！');
 });
 
 /* ================= family ================= */
@@ -981,9 +774,7 @@ famOverlay.addEventListener('click',function(e){
   if(e.target===famOverlay)closeCelebration(false);
 });
 document.addEventListener('keydown',function(e){
-  if(e.key!=='Escape')return;
-  if(shareOverlay.classList.contains('on'))closeShare();
-  else if(famOverlay.classList.contains('on'))closeCelebration(false);
+  if(e.key==='Escape'&&famOverlay.classList.contains('on'))closeCelebration(false);
 });
 famBtn.addEventListener('click',function(){
   if(opening||celebrating)return;
